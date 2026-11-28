@@ -1,5 +1,5 @@
 import { AdditiveBlending, CustomBlending, Material, MultiplyBlending, NoBlending, NormalBlending, SubtractiveBlending } from 'three';
-import { GUI, NumberController, type Controller } from '../lib/lilgui.module.js';
+import { GUI, type Controller } from '../lib/lilgui.module.js';
 
 
 // add hashController to GUI types
@@ -106,21 +106,6 @@ GUI.prototype.updateDisplay = function() {
 	for (let controller of this.controllersRecursive()) {
 		controller.updateDisplay();
 	}
-}
-
-// a slider's step follows its range. lil-gui gives a slider a step as it's made (a thousandth of its range)
-// and keeps it when min() and max() change the range: a slider made 0 to 100 and narrowed to 0.001 to 0.002
-// still steps by 0.1, so it can't land between its ends. A step that was given (add's, or step()) is kept
-for (let end of ['min', 'max'] as const) {
-	let set = NumberController.prototype[end];
-	NumberController.prototype[end] = function(this: NumberController, value: number) {
-		set.call(this, value);
-		if (this._hasSlider && !this._stepExplicit) {
-			this.step(this._getImplicitStep(), false);
-			this.updateDisplay();
-		}
-		return this;
-	} as typeof set;
 }
 
 // Wrap in getter/setter so it's only created when used
