@@ -1,0 +1,27 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>DevUI range fixture</title>
+<!-- no favicon request: a headed browser makes one, a 404 in the console -->
+<link rel="icon" href="data:,">
+
+<script type="importmap">
+{ "imports": { "three": "/node_modules/three/build/three.module.js" } }
+</script>
+<script type="module">
+import { DevUI } from '/dist/dev/DevUI.js'
+
+/*
+ * Sliders made 0 to 100, for a test to narrow to 0.001 to 0.002 with min() and max(): one with no step given,
+ * one with add()'s step, one given a step() afterwards. And one made 0.001 to 0.002 to begin with, to compare.
+ */
+const values = { plain: 0.0015, stepped: 0.0015, steppedLater: 0.0015, made: 0.0015 }
+const controllers = {
+    plain: DevUI.add(values, 'plain', 0, 100),
+    stepped: DevUI.add(values, 'stepped', 0, 100, 0.1),
+    steppedLater: DevUI.add(values, 'steppedLater', 0, 100).step(0.25),
+    made: DevUI.add(values, 'made', 0.001, 0.002),
+}
+window.values = values
+window.controllers = controllers
+window.ready = true
+</script>
